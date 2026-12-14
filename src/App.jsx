@@ -1,16 +1,11 @@
-import React, { useContext, useState } from 'react'
+import React, { useState } from 'react'
 import Student from './components/Student'
-import { ThemeContext } from './components/Theme'
-import { Sun, Moon } from 'lucide-react'
-
 
 const App = () => {
-
-  const { darkMode, toggleTheme } = useContext(ThemeContext);
   const [students, setStudents] = useState([
-    { id: 1, name: "Farhan", course: "BCA" },
-    { id: 2, name: "Rahul", course: "BSc Computer Science" },
-    { id: 3, name: "Akhil", course: "B.Tech" },
+    { id: Date.now(), name: "Farhan", course: "BCA" },
+    { id: Date.now() + 1, name: "Rahul", course: "BSc Computer Science" },
+    { id: Date.now() + 2, name: "Akhil", course: "B.Tech" },
   ]);
 
   const [name, setName] = useState("");
@@ -48,41 +43,17 @@ const App = () => {
     setFormError("");
   };
 
- 
-
+  console.log( students);
 
   return (
-    <div className={`min-h-screen px-4 py-12  ${
-      darkMode ? 'bg-slate-950' : 'bg-[#FCF8FB]'
-    }`}>
-      // <div className={`max-w-3xl mx-auto rounded-2xl border p-8 shadow-lg ${
-        darkMode
-          ? 'bg-slate-900 border-slate-700'
-          : 'bg-white border-[#D3C2CD]'
-      }`}>
+    <div className="min-h-screen bg-[#FCF8FB] px-4 py-12">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-[#D3C2CD] bg-white p-8 shadow-lg">
         <div className="flex items-center justify-between mb-6">
-          <h1 className={`text-3xl font-bold ${
-            darkMode ? 'text-white' : 'text-[#1C1B1D]'
-          }`}>
-            Student List
-          </h1>
-          <button
-            onClick={toggleTheme}
-            type="button"
-            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={darkMode ? 'Light mode' : 'Dark mode'}
-            className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#530E53] text-white hover:bg-[#6D286B] focus:outline-none focus:ring-2 focus:ring-[#530E53] focus:ring-offset-2"
-          >
-            {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
+          <h1 className="text-3xl font-bold text-[#1C1B1D]">Student List</h1>
         </div>
 
         <div className='mb-6'>
-          <h3 className={`inline-block rounded-full px-5 py-2 font-semibold ${
-            darkMode
-              ? 'bg-[#F0DDE9] text-[#530E53]'
-              : 'bg-[#FFEEE0] text-[#530E53]'
-          }`}>
+          <h3 className='inline-block rounded-full bg-[#FFEEE0] px-5 py-2 font-semibold text-[#530E53]'>
             Total Students: {students.length}
           </h3>
         </div>
@@ -97,11 +68,7 @@ const App = () => {
                 setName(e.target.value);
                 setFormError("");
               }}
-              className={`min-w-0 flex-1 rounded-lg border px-4 py-2 focus:border-[#530E53] focus:outline-none focus:ring-2 focus:ring-[#530E53]/20 ${
-                darkMode
-                  ? 'border-slate-600 bg-slate-800 text-white placeholder:text-slate-400'
-                  : 'border-[#D3C2CD] bg-[#F6F2F5] text-[#1C1B1D] placeholder:text-[#50434D]'
-              }`}
+              className="min-w-0 flex-1 rounded-lg border border-[#D3C2CD] bg-[#F6F2F5] px-4 py-2 text-[#1C1B1D] placeholder:text-[#50434D] focus:border-[#530E53] focus:outline-none focus:ring-2 focus:ring-[#530E53]/20"
             />
             <input
               type="text"
@@ -111,11 +78,7 @@ const App = () => {
                 setCourse(e.target.value);
                 setFormError("");
               }}
-              className={`min-w-0 flex-1 rounded-lg border px-4 py-2 focus:border-[#530E53] focus:outline-none focus:ring-2 focus:ring-[#530E53]/20 ${
-                darkMode
-                  ? 'border-slate-600 bg-slate-800 text-white placeholder:text-slate-400'
-                  : 'border-[#D3C2CD] bg-[#F6F2F5] text-[#1C1B1D] placeholder:text-[#50434D]'
-              }`}
+              className="min-w-0 flex-1 rounded-lg border border-[#D3C2CD] bg-[#F6F2F5] px-4 py-2 text-[#1C1B1D] placeholder:text-[#50434D] focus:border-[#530E53] focus:outline-none focus:ring-2 focus:ring-[#530E53]/20"
             />
             <button
               type="submit"
@@ -137,7 +100,6 @@ const App = () => {
               key={student.id}
               name={student.name}
               course={student.course}
-              darkMode={darkMode}
             />
           ))}
         </div>
